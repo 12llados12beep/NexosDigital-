@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Soluciones Digitales | Apps a la Medida para Negocios</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #1e293b;
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --primary-glow: rgba(16, 185, 129, 0.22);
+    --gold: #f59e0b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 60px; }
+
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 20px; background: rgba(7, 11, 20, 0.92); backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border);
+  }
+  .logo { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.4px; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+  .logo-badge {
+    width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--primary), #047857);
+    display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: #fff; font-weight: 900;
+  }
+  .logo span { color: var(--primary); }
+  .nav-status {
+    font-size: 0.72rem; color: #34d399; background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 20px; font-weight: 700;
+  }
+
+  .hero {
+    padding: 46px 20px 38px; text-align: center; max-width: 580px; margin: 0 auto;
+    background: radial-gradient(circle at top, rgba(16, 185, 129, 0.16) 0%, transparent 68%);
+  }
+  .badge-top {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399; font-size: 0.72rem; font-weight: 800; padding: 6px 14px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.16; margin-bottom: 14px; letter-spacing: -0.6px; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { font-size: 0.95rem; color: var(--muted); margin-bottom: 26px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  .cta-main {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #ffffff; font-weight: 800; font-size: 0.95rem;
+    padding: 15px 26px; border-radius: 14px; text-decoration: none; width: 100%; max-width: 330px;
+    box-shadow: 0 10px 28px var(--primary-glow); transition: transform 0.2s; border: none; cursor: pointer;
+  }
+  .cta-main:active { transform: scale(0.98); }
+
+  .benefits {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    max-width: 580px; margin: 0 auto 34px; padding: 0 16px;
+  }
+  .ben-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 14px 8px; text-align: center;
+  }
+  .ben-item strong { display: block; font-size: 0.82rem; color: #fff; margin-bottom: 3px; }
+  .ben-item small { font-size: 0.68rem; color: var(--muted); display: block; line-height: 1.25; }
+
+  .sec-head { max-width: 580px; margin: 0 auto 16px; padding: 0 20px; }
+  .sec-head h2 { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.3px; }
+  .sec-head p { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+  .catalog { max-width: 580px; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
+  .app-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 22px 20px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .app-card.featured { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(180deg, #111c33 0%, var(--surface) 100%); }
+  .ribbon {
+    position: absolute; top: 0; right: 20px; background: var(--primary); color: #064e3b;
+    font-size: 0.65rem; font-weight: 900; padding: 4px 10px; border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .app-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+  .app-icon {
+    width: 52px; height: 52px; border-radius: 15px; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.65rem;
+    border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .price-tag { text-align: right; }
+  .price-tag small { display: block; font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .price-tag strong { font-size: 1.08rem; font-weight: 900; color: #34d399; }
+
+  .app-title { font-size: 1.22rem; font-weight: 900; margin-bottom: 4px; color: #fff; }
+  .app-target { font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .app-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 15px; }
+
+  .feat-list { list-style: none; margin-bottom: 18px; display: flex; flex-direction: column; gap: 7px; }
+  .feat-list li { font-size: 0.82rem; color: #cbd5e1; display: flex; align-items: flex-start; gap: 8px; }
+  .feat-list li::before { content: "✓"; color: var(--primary); font-weight: 900; flex-shrink: 0; }
+
+  .btn-card {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px; border-radius: 12px; font-size: 0.9rem; font-weight: 800;
+    background: var(--surface-2); color: #fff; border: 1px solid var(--border); cursor: pointer;
+  }
+  .app-card.featured .btn-card { background: var(--primary); color: #064e3b; border: none; }
+
+  .trust-box { max-width: 580px; margin: 32px auto 0; padding: 0 16px; }
+  .trust-inner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+  }
+  .trust-inner h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 12px; color: #fff; }
+  .trust-grid { display: flex; flex-direction: column; gap: 10px; }
+  .t-row { font-size: 0.82rem; color: #cbd5e1; display: flex; gap: 10px; align-items: flex-start; }
+
+  .steps { max-width: 580px; margin: 28px auto 0; padding: 0 16px; }
+  .step-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 10px; background: rgba(16, 185, 129, 0.15);
+    color: var(--primary); font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-txt strong { display: block; font-size: 0.9rem; color: #fff; }
+  .step-txt small { font-size: 0.78rem; color: var(--muted); }
+
+  .footer { text-align: center; margin-top: 38px; padding: 24px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 999; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box { background: var(--surface); border: 1px solid var(--border); width: 100%; max-width: 390px; border-radius: 20px; padding: 20px; }
+  .form-group { margin-bottom: 11px; }
+  .form-group label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 800; }
+  .form-group input {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: #fff; font-size: 0.9rem; outline: none;
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="logo" onclick="tapLogo()">
+    <div class="logo-badge">⚡</div>
+    <span id="brandName">AppStudio</span>
+  </div>
+  <div class="nav-status">● Disponible</div>
+</nav>
+
+<section class="hero">
+  <div class="badge-top">🇨🇴 Cobertura Nacional • Entrega Digital Inmediata</div>
+  <h1>Digitaliza tu negocio desde el celular y <span>vende con más orden</span></h1>
+  <p>Desarrollamos e instalamos aplicaciones móviles rápidas, elegantes y hechas a la medida de tu negocio. Sin mensualidades, sin depender de internet y listas para trabajar con WhatsApp.</p>
+  <button class="cta-main" onclick="contactGeneral()">📲 Solicitar Asesoría por WhatsApp</button>
+</section>
+
+<div class="benefits">
+  <div class="ben-item">
+    <strong>100% Offline</strong>
+    <small>Funciona sin gastar tus datos móviles</small>
+  </div>
+  <div class="ben-item">
+    <strong>Pago Único</strong>
+    <small>Sin suscripciones ni cobros ocultos</small>
+  </div>
+  <div class="ben-item">
+    <strong>Llave en Mano</strong>
+    <small>Te la entrego configurada y lista</small>
+  </div>
+</div>
+
+<div class="sec-head">
+  <h2>Catálogo de Aplicaciones</h2>
+  <p>Soluciones diseñadas para emprendedores, independientes y comercios en toda Colombia.</p>
+</div>
+
+<div class="catalog">
+  <!-- APP 1: CUOTASPRO -->
+  <div class="app-card featured">
+    <div class="ribbon">Más Solicitada</div>
+    <div class="app-top">
+      <div class="app-icon">🛍️</div>
+      <div class="price-tag">
+        <small>Instalación y ajuste</small>
+        <strong id="priceCuotas">$35.000 - $45.000</strong>
+      </div>
+    </div>
+    <div class="app-title">CuotasPro — Control de Créditos y Abonos</div>
+    <div class="app-target">Ideal para: Venta de ropa, calzado, perfumes, catálogos y préstamos</div>
+    <p class="app-desc">Deja atrás los cuadernos y las cuentas confusas. Controla en tiempo real cuánto dinero tienes en la calle, quién está al día y quién tiene cobro pendiente.</p>
+    <ul class="feat-list">
+      <li>Registro de ventas a cuotas y descuento de abonos en segundos</li>
+      <li>Alertas automáticas de cobros de hoy y clientes atrasados</li>
+      <li>Envío de estado de cuenta con historial y tu Nequi por WhatsApp</li>
+      <li>Copia de seguridad y personalización con tu marca y emoji</li>
+    </ul>
+    <button class="btn-card" onclick="orderApp('CuotasPro')">📲 Pedir CuotasPro para mi negocio</button>
+  </div>
+
+  <!-- APP 2: AGENDAS PRÕ -->
+  <div class="app-card">
+    <div class="app-top">
+      <div class="app-icon">✂️</div>
+      <div class="price-tag">
+        <small>Instalación y ajuste</small>
+        <strong id="priceAgendas">$35.000 - $45.000</strong>
+      </div>
+    </div>
+    <div class="app-title">Agendas Prõ — Turnos y Control de Caja</div>
+    <div class="app-target">Ideal para: Barberías, salones de uñas, spa, consultorios y talleres</div>
+    <p class="app-desc">Organiza tu agenda diaria con estilo profesional, evita citas olvidadas y lleva el conteo exacto de todo el dinero que ingresa a tu negocio cada día.</p>
+    <ul class="feat-list">
+      <li>Agenda inteligente dividida en Hoy, Próximos días y Atendidos</li>
+      <li>Catálogo rápido de servicios y precios para agendar sin demoras</li>
+      <li>Recordatorio de cita directo al WhatsApp del cliente con un toque</li>
+      <li>Personalización automática de ícono, colores y nombre del local</li>
+    </ul>
+    <button class="btn-card" onclick="orderApp('Agendas Prõ')">📲 Pedir Agendas Prõ para mi negocio</button>
+  </div>
+
+  <!-- APP 3: COMPROBANTE PRO -->
+  <div class="app-card">
+    <div class="app-top">
+      <div class="app-icon">🧾</div>
+      <div class="price-tag">
+        <small>Instalación y ajuste</small>
+        <strong id="priceComp">$30.000 - $40.000</strong>
+      </div>
+    </div>
+    <div class="app-title">Comprobante Pro — Recibos y Facturación</div>
+    <div class="app-target">Ideal para: Tiendas virtuales, servicios técnicos, domicilios y comercios</div>
+    <p class="app-desc">Genera confianza inmediata en tus clientes entregando comprobantes de pago, cotizaciones y recibos digitales ordenados con los datos de tu empresa.</p>
+    <ul class="feat-list">
+      <li>Creación rápida de recibos detallados con fecha, cliente y valor</li>
+      <li>Diseño limpio y profesional listo para compartir por WhatsApp</li>
+      <li>Cálculo automático de totales sin errores manuales</li>
+      <li>Adaptada con el nombre y datos de contacto de tu negocio</li>
+    </ul>
+    <button class="btn-card" onclick="orderApp('Comprobante Pro')">📲 Pedir Comprobante Pro para mi negocio</button>
+  </div>
+
+  <!-- APP 4: A LA MEDIDA -->
+  <div class="app-card">
+    <div class="app-top">
+      <div class="app-icon">🚀</div>
+      <div class="price-tag">
+        <small>Proyecto exclusivo</small>
+        <strong>Cotización a medida</strong>
+      </div>
+    </div>
+    <div class="app-title">Desarrollo Personalizado para tu Idea</div>
+    <div class="app-target">Ideal para: Lavaderos, comidas rápidas, catálogos web y negocios especiales</div>
+    <p class="app-desc">¿Necesitas una herramienta específica para controlar comisiones, comandas o mostrar tus productos en línea? Diseñamos tu aplicación desde cero.</p>
+    <button class="btn-card" onclick="orderApp('una App Personalizada')">💬 Contar mi idea por WhatsApp</button>
+  </div>
+</div>
+
+<div class="trust-box">
+  <div class="trust-inner">
+    <h3>🛡️ Garantía y Respaldo en cada entrega</h3>
+    <div class="trust-grid">
+      <div class="t-row"><span>🔒</span><div><strong>Privacidad total:</strong> Tus clientes, precios y cuentas se guardan únicamente en la memoria de tu teléfono. Nadie más tiene acceso.</div></div>
+      <div class="t-row"><span>🤝</span><div><strong>Pagas al recibir funcionando:</strong> Primero te configuro la app con los datos de tu negocio, la pruebas y luego realizas el pago único.</div></div>
+      <div class="t-row"><span>🌎</span><div><strong>Entrega en cualquier ciudad:</strong> Instalación rápida presencial o remota por WhatsApp para toda Colombia.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="steps">
+  <div class="sec-head" style="padding:0; margin-bottom:14px;">
+    <h2>¿Cómo adquirir tu aplicación?</h2>
+  </div>
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-txt">
+      <strong>Eliges tu herramienta</strong>
+      <small>Tocas el botón de la app que necesitas y me escribes directo al WhatsApp.</small>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-txt">
+      <strong>La personalizo con tu marca</strong>
+      <small>Configuro el nombre de tu negocio, colores, ícono y medios de pago.</small>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-txt">
+      <strong>Instalación y capacitación rápida</strong>
+      <small>La instalas en tu Android en menos de 2 minutos y empiezas a usarla de una vez.</small>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div id="footerBrand" style="font-weight:900; color:#fff; margin-bottom:4px; font-size:0.88rem;">AppStudio Colombia</div>
+  <div>Desarrollo de aplicaciones móviles y soluciones digitales • Atención a nivel nacional</div>
+</footer>
+
+<!-- PANEL OCULTO DE CONFIGURACIÓN (Se abre tocando 3 veces el logo arriba) -->
+<div class="modal-bg" id="editModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-weight:800; color:#fff;">
+      <span>⚙️ Configurar Mi Página Web</span>
+      <span style="cursor:pointer; color:var(--muted);" onclick="closeEdit()">✕</span>
+    </div>
+    <div class="form-group">
+      <label>Nombre de tu Marca o Estudio</label>
+      <input type="text" id="inBrand" placeholder="Ej: AppStudio / Nexos Digital">
+    </div>
+    <div class="form-group">
+      <label>Tu WhatsApp (10 dígitos sin espacios)</label>
+      <input type="tel" id="inWa" placeholder="Ej: 3001234567">
+    </div>
+    <div class="form-group">
+      <label>Precio CuotasPro y Agendas Prõ</label>
+      <input type="text" id="inPriceMain" placeholder="Ej: $35.000 - $45.000">
+    </div>
+    <div class="form-group">
+      <label>Precio Comprobante Pro</label>
+      <input type="text" id="inPriceComp" placeholder="Ej: $30.000 - $40.000">
+    </div>
+    <button class="btn-card" style="background:var(--primary); color:#064e3b; border:none; margin-top:8px;" onclick="saveWeb()">Guardar Configuración</button>
+  </div>
+</div>
+<script>
+  let webCfg = JSON.parse(localStorage.getItem('appStudioCfgV3') || JSON.stringify({
+    brand: 'AppStudio',
+    wa: '',
+    priceMain: '$35.000 - $45.000',
+    priceComp: '$30.000 - $40.000'
+  }));
+
+  let logoTaps = 0;
+  let tapTimer = null;
+
+  window.onload = function() {
+    applyWebCfg();
+  };
+
+  function tapLogo() {
+    logoTaps++;
+    clearTimeout(tapTimer);
+    if (logoTaps >= 3) {
+      logoTaps = 0;
+      openEdit();
+    } else {
+      tapTimer = setTimeout(() => { logoTaps = 0; }, 800);
+    }
+  }
+
+  function applyWebCfg() {
+    document.getElementById('brandName').innerText = webCfg.brand;
+    document.getElementById('footerBrand').innerText = webCfg.brand + ' Colombia';
+    document.getElementById('priceCuotas').innerText = webCfg.priceMain;
+    document.getElementById('priceAgendas').innerText = webCfg.priceMain;
+    document.getElementById('priceComp').innerText = webCfg.priceComp;
+  }
+
+  function openEdit() {
+    document.getElementById('inBrand').value = webCfg.brand;
+    document.getElementById('inWa').value = webCfg.wa;
+    document.getElementById('inPriceMain').value = webCfg.priceMain;
+    document.getElementById('inPriceComp').value = webCfg.priceComp;
+    document.getElementById('editModal').style.display = 'flex';
+  }
+
+  function closeEdit() {
+    document.getElementById('editModal').style.display = 'none';
+  }
+
+  function saveWeb() {
+    webCfg.brand = document.getElementById('inBrand').value.trim() || 'AppStudio';
+    webCfg.wa = document.getElementById('inWa').value.replace(/\D/g, '');
+    webCfg.priceMain = document.getElementById('inPriceMain').value.trim() || '$35.000 - $45.000';
+    webCfg.priceComp = document.getElementById('inPriceComp').value.trim() || '$30.000 - $40.000';
+
+    localStorage.setItem('appStudioCfgV3', JSON.stringify(webCfg));
+    applyWebCfg();
+    closeEdit();
+  }
+
+  function openWaLink(text) {
+    const encoded = encodeURIComponent(text);
+    if (webCfg.wa && webCfg.wa.length >= 10) {
+      const num = webCfg.wa.startsWith('57') ? webCfg.wa : '57' + webCfg.wa;
+      window.open(`https://wa.me{num}?text=${encoded}`, '_blank');
+    } else {
+      openEdit();
+    }
+  }
+
+  function contactGeneral() {
+    const msg = `Hola *${webCfg.brand}*, vi tu portafolio web y me gustaría recibir información sobre una aplicación para mi negocio.`;
+    openWaLink(msg);
+  }
+
+  function orderApp(appName) {
+    const msg = `Hola *${webCfg.brand}*, vi tu catálogo en la web y me interesa adquirir *${appName}* para mi negocio. ¿Cómo es el proceso de instalación?`;
+    openWaLink(msg);
+  }
+</script>
+</body>
+</html>
+
+
