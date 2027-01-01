@@ -393,7 +393,7 @@
     const encoded = encodeURIComponent(text);
     if (webCfg.wa && webCfg.wa.length >= 10) {
       const num = webCfg.wa.startsWith('57') ? webCfg.wa : '57' + webCfg.wa;
-      window.open(`https://wa.me{num}?text=${encoded}`, '_blank');
+      window.open(`https://wa.me/${num}?text=${encoded}`, '_blank');
     } else {
       openEdit();
     }
